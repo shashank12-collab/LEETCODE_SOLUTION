@@ -11,20 +11,20 @@
  */
 class BSTIterator {
 public:
-    stack<TreeNode*> mystack;
-    void pushAll(TreeNode* node)
+stack<TreeNode*> mystack;
+    void pushAll(TreeNode* root)
     {
-        for( ; node != NULL ; mystack.push(node), node = node->left);
+        for(; root != NULL ; mystack.push(root) , root = root->left);
     }
     BSTIterator(TreeNode* root) {
-        pushAll(root);
+      pushAll(root);
     }
     
     int next() {
-       TreeNode* tmpNode = mystack.top();
-       mystack.pop();
-       pushAll(tmpNode->right);
-       return tmpNode->val; 
+        TreeNode* tempNode = mystack.top();
+        mystack.pop();
+        pushAll(tempNode->right);
+        return tempNode->val;
     }
     
     bool hasNext() {
