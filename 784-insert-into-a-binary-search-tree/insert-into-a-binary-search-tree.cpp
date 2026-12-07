@@ -6,30 +6,37 @@
  *     TreeNode *right;
  *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
  *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left),
- * right(right) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
 class Solution {
 public:
     TreeNode* insertIntoBST(TreeNode* root, int val) {
         TreeNode* curr = root;
-        if (root == NULL) {
+        if(root == NULL)
+        {
             return new TreeNode(val);
         }
-        while (curr != NULL) {
-            if (curr->val < val) {
-                if (curr->right == NULL) {
-                    curr->right = new TreeNode(val);
-                    break;
-                }
-                curr = curr->right;
-            } else {
-                if (curr->left == NULL) {
+
+        while(curr != NULL)
+        {
+            if(curr->val > val)
+            {
+                if(curr->left == NULL)
+                {
                     curr->left = new TreeNode(val);
                     break;
                 }
                 curr = curr->left;
+            }
+            else
+            {
+                if(curr->right == NULL)
+                {
+                    curr->right = new TreeNode(val);
+                    break;
+                }
+                curr = curr->right;
             }
         }
         return root;
